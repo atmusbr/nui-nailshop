@@ -11,9 +11,10 @@ import Hand from "@icons/Hand.vue";
 import Trash from "@icons/Trash.vue";
 import Close from "@icons/Close.vue";
 import Check from "@icons/Check.vue";
+import Scribble from "@icons/Scribble.vue";
 
 const store = useSettings();
-useNuiEvent("Open", (payload) => store.open(payload?.Nails));
+useNuiEvent("Open", () => store.open());
 useNuiEvent("Close", () => store.reset());
 onMounted(() =>
   registerTheme({
@@ -31,8 +32,22 @@ onMounted(() =>
     <div
       class="absolute top-0 left-0 w-full h-full z-0 opacity-50 pointer-events-none"
     >
+      <Scribble
+        class="absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5"
+        :class="theme.grayscale ? 'text-white' : 'text-main'"
+      />
       <div
         class="absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40"
+        :class="
+          theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle'
+        "
+      />
+      <Scribble
+        class="absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]"
+        :class="theme.grayscale ? 'text-white opacity-50' : 'text-main'"
+      />
+      <div
+        class="absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20"
         :class="
           theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle'
         "

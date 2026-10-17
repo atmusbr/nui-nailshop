@@ -42,11 +42,8 @@ export const useSettings = defineStore("settings", {
     },
   },
   actions: {
-    open(nails = {}) {
+    open() {
       this.$reset();
-      this.selected = Object.fromEntries(
-        Object.entries(nails ?? {}).map(([bone, nail]) => [bone, { ...nail }]),
-      );
       this.display = true;
     },
     reset() {
