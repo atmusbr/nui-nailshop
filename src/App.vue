@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted } from "vue";
-import { useNailshop } from "@stores/nailshop";
+import { useSettings } from "@stores/settings";
 import { theme } from "@stores/theme";
 import registerTheme from "@utils/registerTheme";
 import { useNuiEvent } from "@composables/useNuiEvent";
@@ -12,7 +12,7 @@ import Trash from "@icons/Trash.vue";
 import Close from "@icons/Close.vue";
 import Check from "@icons/Check.vue";
 
-const store = useNailshop();
+const store = useSettings();
 useNuiEvent("Open", (payload) => store.open(payload?.Nails));
 useNuiEvent("Close", () => store.reset());
 onMounted(() =>

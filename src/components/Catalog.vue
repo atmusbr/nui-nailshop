@@ -1,10 +1,10 @@
 <script setup>
 import { computed } from "vue";
-import { useNailshop } from "@stores/nailshop";
+import { useSettings } from "@stores/settings";
 import { theme } from "@stores/theme";
 import NailLength from "@icons/NailLength.vue";
 
-const store = useNailshop();
+const store = useSettings();
 const lengths = [
   { id: "small", label: "Unhas curtas", width: 70 },
   { id: "med", label: "Unhas médias", width: 80 },

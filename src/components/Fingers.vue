@@ -1,10 +1,10 @@
 <script setup>
-import { useNailshop, fingers } from "@stores/nailshop";
+import { useSettings, fingers } from "@stores/settings";
 import Finger from "@icons/Finger.vue";
 import Check from "@icons/Check.vue";
 import Trash from "@icons/Trash.vue";
 import { theme } from "@stores/theme";
-const store = useNailshop();
+const store = useSettings();
 </script>
 <template>
   <div class="h-full flex flex-col gap-4">

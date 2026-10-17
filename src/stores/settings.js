@@ -5,6 +5,7 @@ const hands = {
   left: { 1: 45, 2: 50, 3: 54, 4: 57, 5: 60 },
   right: { 1: 74, 2: 79, 3: 83, 4: 86, 5: 89 },
 };
+
 const fingers = [
   { id: 1, label: "Polegar" },
   { id: 2, label: "Indicador" },
@@ -12,11 +13,13 @@ const fingers = [
   { id: 4, label: "Anelar" },
   { id: 5, label: "Mindinho" },
 ];
+
 export { hands, fingers };
+
 const notify = (Message, Color = "amarelo") =>
   fetchNui("Notify", { Message, Color }).catch(() => {});
 
-export const useNailshop = defineStore("nailshop", {
+export const useSettings = defineStore("settings", {
   state: () => ({
     display: false,
     category: "length",
