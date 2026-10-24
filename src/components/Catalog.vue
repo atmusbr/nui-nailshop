@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { useSettings } from "@stores/settings";
 import { theme } from "@stores/theme";
+import Check from "@icons/Check.vue";
 import NailLength from "@icons/NailLength.vue";
 
 const store = useSettings();
@@ -83,8 +84,8 @@ const colors = [
 ];
 const categories = [
   { id: "length", title: "Comprimento", icon: "length" },
-  { id: "color", title: "Color", icon: "color" },
-  { id: "pattern", title: "Pattern", icon: "nail" },
+  { id: "color", title: "Cor", icon: "color" },
+  { id: "pattern", title: "Estampa", icon: "nail" },
 ];
 const options = computed(() =>
   store.category === "length"
@@ -96,6 +97,14 @@ const options = computed(() =>
 const title = computed(
   () => categories.find((item) => item.id === store.category)?.title ?? "",
 );
+const optionKey = computed(() => ({ length: "Length", color: "Color", pattern: "Pattern" })[store.category]);
+const activeIndex = computed(() => options.value.findIndex((item) => store.isActive(optionKey.value, item.id)));
+const move = (direction) => {
+  const index = activeIndex.value < 0
+    ? direction > 0 ? 0 : options.value.length - 1
+    : Math.max(0, Math.min(options.value.length - 1, activeIndex.value + direction));
+  store.pick(optionKey.value, options.value[index].id);
+};
 const activeLabel = computed(() => {
   const key =
     store.category === "length"
@@ -118,84 +127,80 @@ const buttonClass = (id) => {
   const active = store.isActive(key, id);
   return theme.value.grayscale
     ? active
-      ? "bg-white/25 text-white"
-      : "bg-white/[0.03] text-white/70 hover:bg-white/10 hover:text-white"
+      ? "bg-white text-black"
+      : "bg-from/40 text-white/70 hover:bg-white hover:text-black"
     : active
-      ? "bg-main/30 text-main"
-      : "bg-white/[0.03] text-white/70 hover:bg-main/10 hover:text-main";
+      ? "bg-main text-mainText"
+      : "bg-from/40 text-white/70 hover:bg-main hover:text-mainText";
 };
 </script>
 <template>
-  <div class="h-full flex flex-col gap-4">
+  <div class="h-full min-h-0 flex flex-col gap-4">
     <div
-      class="flex items-end justify-between gap-3 pb-3 border-b border-white/5"
+      class="flex h-8 shrink-0 items-center justify-between gap-3"
     >
       <div>
-        <p
-          class="text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-white/40"
-        >
-          Catálogo
-        </p>
-        <h1 class="text-xl font-extrabold tracking-wide">{{ title }}</h1>
+        <h2 class="text-xl leading-8 font-extrabold">{{ title }}</h2>
       </div>
-      <p class="shrink-0 text-xs text-white/40 truncate max-w-[10rem]">
-        {{ activeLabel ?? `${options.length} opções` }}
+      <p class="shrink-0 text-xs text-white/40 tabular-nums">
+        {{ activeIndex < 0 ? "—" : activeIndex + 1 }} / {{ options.length }}
       </p>
     </div>
-    <div class="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide">
-      <div
-        v-if="store.category === 'length'"
-        class="grid grid-cols-2 auto-rows-min gap-3"
-      >
+    <div :key="store.category" class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide">
+      <div v-if="store.category === 'length'" class="flex flex-col gap-2">
         <button
-          v-for="item in options"
+          v-for="item in lengths"
           :key="item.id"
           type="button"
-          class="flex flex-col items-center justify-center gap-3 aspect-[1.3] rounded-xl"
+          class="flex h-16 w-full items-center justify-between gap-3 rounded px-4 transition-colors focus-visible:ring-1 focus-visible:ring-white/50"
           :class="buttonClass(item.id)"
+          :aria-pressed="store.isActive('Length', item.id)"
           @click="store.pick('Length', item.id)"
         >
-          <NailLength :width="item.width" /><span
-            class="text-xs font-bold tracking-wide"
-            >{{ item.label }}</span
-          >
+          <span class="text-xs font-medium">{{ item.label }}</span>
+          <span class="flex w-[5.625rem] shrink-0 justify-start">
+            <NailLength :width="item.width" class="shrink-0 opacity-70" />
+          </span>
         </button>
       </div>
       <div
         v-else-if="store.category === 'color'"
-        class="grid grid-cols-5 auto-rows-min gap-3"
+        class="grid grid-cols-8 auto-rows-min gap-2 p-1"
       >
         <button
           v-for="item in options"
           :key="item.id"
           type="button"
-          class="flex items-center justify-center aspect-square rounded-xl"
-          :class="buttonClass(item.id)"
+          class="relative flex items-center justify-center aspect-square rounded ring-1 transition duration-150 focus-visible:ring-2 focus-visible:ring-white"
+          :class="store.isActive('Color', item.id) ? 'ring-white ring-2' : 'ring-white/20 hover:ring-white/70'"
+          :style="{ backgroundColor: item.hex }"
           :title="item.label"
+          :aria-label="item.label"
+          :aria-pressed="store.isActive('Color', item.id)"
           @click="store.pick('Color', item.id)"
         >
-          <span
-            class="w-4 h-6 rounded-t-full rounded-b-md"
-            :style="{ backgroundColor: item.hex }"
-          />
+          <Check v-if="store.isActive('Color', item.id)" class="size-4 text-white mix-blend-difference" />
         </button>
       </div>
-      <div v-else class="grid grid-cols-4 auto-rows-min gap-3">
+      <div v-else class="grid grid-cols-4 auto-rows-min gap-2 p-1">
         <button
           v-for="(item, index) in options"
           :key="item.id"
           type="button"
-          class="relative flex items-center justify-center aspect-square rounded-xl"
+          class="relative flex items-center justify-center aspect-square rounded transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-white/50"
           :class="buttonClass(item.id)"
           :title="item.label"
+          :aria-label="item.label"
+          :aria-pressed="store.isActive('Pattern', item.id)"
           @click="store.pick('Pattern', item.id)"
         >
           <img
             :src="`./images/${item.id}.svg`"
             :alt="item.label"
-            class="w-6 h-9 object-contain"
+            class="w-5 h-8 object-contain brightness-0"
+            :class="theme.grayscale && store.isActive('Pattern', item.id) ? '' : 'invert'"
             draggable="false"
-          /><span class="absolute top-1.5 left-2 text-[0.6rem] font-bold">{{
+          /><span class="absolute top-1.5 left-2 text-[0.55rem] font-medium opacity-50 tabular-nums">{{
             String(index + 1).padStart(2, "0")
           }}</span>
         </button>

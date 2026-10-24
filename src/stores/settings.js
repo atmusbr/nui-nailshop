@@ -42,8 +42,9 @@ export const useSettings = defineStore("settings", {
     },
   },
   actions: {
-    open() {
+    open(nails = {}) {
       this.$reset();
+      if (nails && typeof nails === "object") this.selected = { ...nails };
       this.display = true;
     },
     reset() {

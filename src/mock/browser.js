@@ -3,7 +3,7 @@ import isBrowser from "@utils/isBrowser";
 if (import.meta.env.DEV && isBrowser()) {
   const RESOURCE = "nailshop";
   const THEME_URL = "https://cdn.atmus.dev.br/theme.json";
-  const BACKGROUND_URL = "https://cdn.atmus.dev.br/background-blur.jpg";
+  const BACKGROUND_URL = "https://cdn.atmus.dev.br/background-customize.jpg";
   const FAVICON_URL = "https://cdn.atmus.dev.br/favicon.png";
 
   window.GetParentResourceName ??= () => RESOURCE;

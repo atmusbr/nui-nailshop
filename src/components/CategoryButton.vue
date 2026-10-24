@@ -1,29 +1,29 @@
 <script setup>
 import { theme } from "@stores/theme";
-import Hand from "@icons/Hand.vue";
-import Length from "@icons/Length.vue";
-import Nail from "@icons/Nail.vue";
+import Ruler from "@icons/Ruler.vue";
+import Palette from "@icons/Palette.vue";
+import PaintBrush from "@icons/PaintBrush.vue";
 defineProps({ icon: String, label: String, active: Boolean });
-const icons = { hand: Hand, length: Length, nail: Nail, color: Hand };
+const icons = { length: Ruler, nail: PaintBrush, color: Palette };
 </script>
 <template>
   <button
     type="button"
-    class="group relative w-[4.5rem] h-[4.5rem] min-w-[4.5rem] min-h-[4.5rem] rounded-2xl flex items-center justify-center"
+    class="size-16 shrink-0 flex items-center justify-center rounded transition-colors focus-visible:ring-1 focus-visible:ring-white/50"
+    :title="label"
+    :aria-label="label"
+    :aria-pressed="active"
     :class="
       active
         ? theme.grayscale
           ? 'bg-white text-black'
           : 'bg-main text-mainText'
         : theme.grayscale
-          ? 'bg-white/5 text-white/60 hover:bg-white hover:text-black'
-          : 'bg-white/5 text-white/60 hover:bg-main/15 hover:text-main'
+          ? 'bg-from/40 text-white hover:bg-white hover:text-black'
+          : 'bg-from/40 text-main hover:bg-main hover:text-mainText'
     "
     @click="$emit('click')"
   >
-    <component :is="icons[icon]" class="size-8" /><span
-      class="pointer-events-none absolute left-full top-1/2 z-20 ml-3 -translate-y-1/2 whitespace-nowrap rounded-lg bg-black/80 px-2.5 py-1.5 text-xs font-semibold tracking-wide text-white opacity-0 group-hover:opacity-100"
-      >{{ label }}</span
-    >
+    <component :is="icons[icon]" class="size-9" />
   </button>
 </template>
